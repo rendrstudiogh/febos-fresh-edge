@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FEBOS: Fresh Edge Booking and Operations System</title>
+<meta name="description" content="GHSCC.211 Software Design coursework: booking, payments and close-of-day reconciliation for a three-barber salon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --green:#0B6E4F; --green-dark:#08553D; --accent:#F2A541; --ink:#1B1F1D; --muted:#5A635F; --line:#DCE3DF; --bg:#F6F8F7; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Inter,system-ui,sans-serif; color:var(--ink); background:#fff; line-height:1.6; }
+  a { color:var(--green); }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
+  header { background:var(--green); color:#fff; padding:56px 0 64px; }
+  .tag { display:inline-block; font-size:13px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; background:rgba(255,255,255,.14); padding:4px 10px; border-radius:6px; }
+  h1 { font-family:Poppins,sans-serif; font-size:clamp(30px,5vw,46px); line-height:1.15; margin:16px 0 12px; }
+  header p { font-size:18px; max-width:640px; margin:0 0 28px; color:#E4F1EC; }
+  .btns { display:flex; flex-wrap:wrap; gap:12px; }
+  .btn { display:inline-block; padding:12px 20px; border-radius:10px; font-weight:600; text-decoration:none; }
+  .btn.primary { background:var(--accent); color:var(--ink); }
+  .btn.ghost { border:2px solid rgba(255,255,255,.6); color:#fff; }
+  .btn:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+  section { padding:56px 0; border-bottom:1px solid var(--line); }
+  section:nth-of-type(even) { background:var(--bg); }
+  h2 { font-family:Poppins,sans-serif; font-size:26px; margin:0 0 8px; }
+  .lead { color:var(--muted); margin:0 0 28px; max-width:700px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; }
+  .stat { border:1px solid var(--line); border-radius:12px; padding:18px; background:#fff; }
+  .stat b { display:block; font-family:Poppins,sans-serif; font-size:28px; color:var(--green); }
+  figure { margin:0 0 32px; }
+  figure img { width:100%; height:auto; border:1px solid var(--line); border-radius:12px; background:#fff; }
+  figcaption { font-size:14px; color:var(--muted); margin-top:8px; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  @media (max-width:760px) { .two { grid-template-columns:1fr; } }
+  table { width:100%; border-collapse:collapse; background:#fff; font-size:15px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:#EAF2EE; font-weight:600; }
+  code, pre { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:14px; }
+  pre { background:#0F1A16; color:#E4F1EC; padding:16px; border-radius:10px; overflow-x:auto; }
+  .note { border-left:4px solid var(--accent); background:#FFF8EC; padding:12px 16px; border-radius:6px; }
+  footer { padding:32px 0; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="tag">GHSCC.211 Software Design &middot; Coursework I</span>
+    <h1>FEBOS: Fresh Edge Booking and Operations System</h1>
+    <p>Online booking, payment recording and close-of-day reconciliation for a three-barber salon near campus, so customers can book a slot instead of waiting in a walk-in queue.</p>
+    <div class="btns">
+      <a class="btn primary" href="prototype/">Open the clickable prototype</a>
+      <a class="btn ghost" href="https://github.com/rendrstudiogh/febos-fresh-edge/tree/main/code">View the source code</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>What was built</h2>
+    <p class="lead">A layered, object-oriented Python application (FastAPI, SQLAlchemy, Pydantic) with full CRUD for the six central models, a React client for the three core flows, and a 390 x 844 mobile prototype.</p>
+    <div class="stats">
+      <div class="stat"><b>6</b>central models with CRUD: Customer, Barber, Service, Product, Appointment, Payment</div>
+      <div class="stat"><b>5</b>design patterns: Repository, Strategy, State, Observer, Factory Method</div>
+      <div class="stat"><b>135</b>automated tests, all passing</div>
+      <div class="stat"><b>99%</b>line coverage of the domain and application code</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The three core flows</h2>
+    <p class="lead">Each flow traces to a use case in the report. The <a href="prototype/">clickable prototype</a> runs all of them, including the error state of each flow.</p>
+    <figure><img src="screens/flow_A.png" alt="Flow A screens: Home, Choose service, Choose barber and slot, Confirmation" loading="lazy" width="1600" height="889"><figcaption>Flow A, Book (UC-03): Home, Choose service, Choose barber and slot, Confirmation.</figcaption></figure>
+    <figure><img src="screens/flow_B.png" alt="Flow B screens: Today's queue, Appointment detail, Record payment, Receipt" loading="lazy" width="1600" height="889"><figcaption>Flow B, Serve and pay (UC-06, UC-07): Today's queue, Appointment detail, Record payment, Receipt.</figcaption></figure>
+    <figure><img src="screens/flow_C.png" alt="Flow C screens: Owner dashboard, Close day, Variance report" loading="lazy" width="1600" height="1179"><figcaption>Flow C, Close day (UC-10): Owner dashboard, Close day, Variance report.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Design</h2>
+    <p class="lead">Drawn in the UML notation of the module's Software Modelling lecture.</p>
+    <div class="two">
+      <figure><img src="screens/use_case_diagram.png" alt="Use case diagram with Customer, Barber and Owner actors and use cases UC-01 to UC-13" loading="lazy" width="1200" height="1428"><figcaption>Use case diagram.</figcaption></figure>
+      <figure><img src="screens/appointment_state_diagram.png" alt="State diagram: Booked, InService, Completed, Cancelled, NoShow" loading="lazy" width="1200" height="716"><figcaption>Appointment lifecycle (State pattern). Any transition not shown is refused with HTTP 422.</figcaption></figure>
+    </div>
+    <table>
+      <thead><tr><th>Pattern</th><th>Problem it solves</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr><td>Repository</td><td>Business rules do not depend on the database</td><td><code>domain/repositories.py</code>, <code>infrastructure/repositories.py</code></td></tr>
+        <tr><td>Strategy</td><td>Cash and MoMo payments validated differently (MoMo needs a reference)</td><td><code>domain/payments.py</code></td></tr>
+        <tr><td>State</td><td>An appointment can only move through legal transitions</td><td><code>domain/appointment.py</code></td></tr>
+        <tr><td>Observer</td><td>Booking sends an SMS and completion adds loyalty points without coupling</td><td><code>application/observers.py</code></td></tr>
+        <tr><td>Factory Method</td><td>The SMS provider can be swapped in one place</td><td><code>domain/ports.py</code>, <code>infrastructure/notifiers.py</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Run it yourself</h2>
+    <p class="lead">Python 3.12 or later. From the <code>code/backend</code> folder:</p>
+<pre>pip install -r requirements.txt
+python seed.py --reset
+uvicorn api.main:app --reload</pre>
+    <p>Then open <code>http://127.0.0.1:8000/docs</code> for the interactive API. Run the tests with <code>python -m pytest</code>. The React client is in <code>code/frontend</code> (<code>npm install</code>, then <code>npm run dev</code>).</p>
+    <p class="note">GitHub Pages hosts static pages only, so this site shows the prototype and the design. The working application runs locally with the commands above.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">GHSCC.211 Software Design, Lancaster University Ghana, 2026-27. "Fresh Edge Barbers" is a pseudonym for the client; all data in the code is sample data.</div>
+</footer>
+</body>
+</html>

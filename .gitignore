@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+*.db
+.venv/
+node_modules/
+dist/
+e2e-screens/
+.DS_Store
